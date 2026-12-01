@@ -33,7 +33,7 @@ describe('bundle manifest', () => {
 
   it('declares every DeepSeek package it imports as a peer, and no runtime dependency', () => {
     const imported = new Set()
-    for (const file of ['index.js', 'http.js', 'search.js', 'tools.js', 'endpoints.js']) {
+    for (const file of ['index.js', 'http.js', 'search.js', 'tools.js', 'endpoints.js', 'output.js']) {
       const source = readFileSync(new URL(`src/${file}`, root), 'utf8')
       for (const [, name] of source.matchAll(/from '(@deepseek-ai\/[^']+)'/g)) imported.add(name)
     }

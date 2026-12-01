@@ -4,6 +4,7 @@
  */
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import { MAX_OUTPUT_CHARS } from '../src/output.js'
 import { buildHarness, invokeTool, listOfferedTools, readText } from './helpers.js'
 
 const isLive = process.env.TAPLINE_LIVE === '1'
@@ -33,7 +34,10 @@ describe('live', { skip: !isLive && 'set TAPLINE_LIVE=1' }, () => {
     const started = Date.now()
     const result = await invokeTool(ctx, 'tapline_google_maps', { endpoint: '/search', params: { query: 'coffee in Lisbon' } })
     assert.equal(result.isError, false, readText(result))
-    process.stdout.write(`# tapline_google_maps: ${readText(result).length} chars, ${Date.now() - started} ms\n`)
+    const text = readText(result)
+    assert.ok(text.length <= MAX_OUTPUT_CHARS, String(text.length))
+    const note = text.split('\n\n').at(-1)
+    process.stdout.write(`# tapline_google_maps: ${text.length} chars to the model, ${Date.now() - started} ms, note: ${note}\n`)
   })
 
   it('offers nothing without the key', async () => {

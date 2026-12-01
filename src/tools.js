@@ -7,6 +7,7 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { PLATFORMS } from './endpoints.js'
 import { buildRequestUrl, callTapline } from './http.js'
+import { removeEmptyFields, renderBoundedJson } from './output.js'
 
 /**
  * Build the tool definition for one platform.
@@ -33,13 +34,13 @@ export function buildPlatformTool(platform, resolveApiKey) {
     },
     output: {
       schema: { type: 'json' },
-      render: (_args, body) => [{ type: 'text', text: JSON.stringify(body) }],
+      render: (_args, body) => [{ type: 'text', text: renderBoundedJson(body) }],
     },
     async execute(args, exec) {
       const apiKey = await resolveApiKey()
       if (apiKey === undefined) throw new Error('Tapline needs TAPLINE_API_KEY. Get a key at https://tapline.sh.')
       const url = buildRequestUrl(`${platform.prefix}${args.endpoint}`, args.params ?? {})
-      return callTapline({ url, apiKey, signal: exec.signal })
+      return removeEmptyFields(await callTapline({ url, apiKey, signal: exec.signal })) ?? null
     },
   })
 }
@@ -50,7 +51,7 @@ function describePlatformTool({ label, endpoints }) {
     return `- ${path}: ${summary} (required: ${required.join(', ') || 'none'}${optionalNames})`
   })
   return [
-    `Read public ${label} data through the Tapline API. Pick one endpoint and pass its parameters in \`params\`. Returns the JSON body. Each call spends Tapline credits.`,
+    `Read public ${label} data through the Tapline API. Pick one endpoint and pass its parameters in \`params\`. Returns the JSON body without empty fields, cut to about 20,000 characters. Each call spends Tapline credits.`,
     ...lines,
   ].join('\n')
 }

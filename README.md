@@ -18,7 +18,7 @@ The plugin adds two things:
 | `tapline_x` | X | profiles, user posts, single posts, communities, trends |
 | `tapline_linkedin` | LinkedIn | profiles, companies, posts, jobs |
 
-Each tool takes an `endpoint` (one of that platform's GET paths) and its `params`, and returns the JSON body. The tool description lists every endpoint with its parameters. The [endpoint reference](https://api.tapline.sh/openapi.json) has the full list and the fields.
+Each tool takes an `endpoint` (one of that platform's GET paths) and its `params`, and returns the JSON body without its empty fields. The model gets at most 20,000 characters per call: for a list, the first whole items that fit; otherwise the start of the JSON. A note says what was cut. The tool description lists every endpoint with its parameters. The [endpoint reference](https://api.tapline.sh/openapi.json) has the full list and the fields.
 
 ## Off until you set a key
 
