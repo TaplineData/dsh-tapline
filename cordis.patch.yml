@@ -1,0 +1,8 @@
+# The layer this bundle contributes when a profile lists it.
+#
+# It does not set web.searchProvider: a config patch replaces the row's whole
+# config object, and the current search provider stays the default. Select
+# Tapline with `searchProvider: tapline` (see README).
+- insert:
+    - id: tapline
+      name: 'dsh-tapline'

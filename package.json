@@ -1,0 +1,70 @@
+{
+  "name": "dsh-tapline",
+  "version": "0.1.0",
+  "description": "Tapline for DeepSeek Harness: Brave Search results for web_search, and public data from YouTube, Google Maps, TikTok, Instagram, X and LinkedIn as tapline_* tools",
+  "license": "MIT",
+  "author": "Tapline <hello@tapline.sh> (https://tapline.sh)",
+  "homepage": "https://github.com/TaplineData/dsh-tapline#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TaplineData/dsh-tapline.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TaplineData/dsh-tapline/issues",
+    "email": "hello@tapline.sh"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "tapline",
+    "web-search",
+    "youtube",
+    "google-maps",
+    "tiktok",
+    "instagram",
+    "linkedin"
+  ],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:live": "TAPLINE_LIVE=1 node --test test/live.test.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-launch-environment": ">=0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.5",
+    "@deepseek-ai/dsh-web": ">=0.2.2-rc.5"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-launch-environment": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-executor-native": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-web": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-web": "0.2.2-rc.5",
+    "js-yaml": "4.1.0"
+  }
+}
